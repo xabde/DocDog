@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Connexion Admin - DocDog</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body class="admin-body">
+  
+  <div class="login-container">
+    
+    <div class="login-card">
+     <a href="index.html"><button class="back-button"> ← retour</button></a> 
+      <!-- Logo -->
+      <div class="logo">
+        <img src="images/logo.png" alt="DocDog Logo" />
+      </div>
+      
+
+      <!-- Titre -->
+      <h2>Espace Administrateur</h2>
+
+      <!-- Formulaire -->
+      <form id="loginForm">
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <input type="text" id="username" placeholder="Nom d'utilisateur" required autofocus>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="password" placeholder="Mot de passe" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Se connecter</button>
+      </form>
+
+      <!-- Message d'erreur -->
+      <p id="loginError" class="error-message"></p>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="admin.js"></script>
+</body>
+</html>

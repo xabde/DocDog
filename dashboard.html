@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard Admin - DocDog</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="admin-header">
+    <h1>Dashboard - Bonjour Houssam</h1>
+    <button class="btn btn-logout" onclick="logout()">Déconnexion</button>
+  </header>
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+
+    <!-- Gestion Races -->
+    <section class="section">
+      <h2>Gestion des Races</h2>
+      <button class="btn btn-add" id="addRaceBtn">+ Ajouter un animal</button>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-type="chiens">Chiens</button>
+        <button class="tab-btn" data-type="chats">Chats</button>
+      </div>
+
+      <div id="raceList" class="item-list">
+        <p>Aucun animal ajouté.</p>
+      </div>
+    </section>
+
+    <!-- Gestion Produits -->
+    <section class="section">
+      <h2>Gestion des Produits</h2>
+      <button class="btn btn-add" id="addProductBtn">+ Ajouter un produit</button>
+      <div id="productList" class="item-list">
+        <p>Aucun produit ajouté.</p>
+      </div>
+    </section>
+
+    <!-- Accouplement -->
+    <section class="section">
+      <h2>Chiens disponibles pour accouplement</h2>
+      <button class="btn btn-add" id="addBreedingBtn">+ Ajouter un chien</button>
+      <div id="breedingList" class="item-list">
+        <p>Aucun chien disponible pour accouplement.</p>
+      </div>
+    </section>
+
+    <!-- Demandes -->
+    <section class="section">
+      <h2>Demandes des clients</h2>
+      <div id="requestsList" class="item-list">
+        <p>Aucune demande reçue.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modals -->
+  <!-- Modal Race -->
+  <div id="raceModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3 id="modalTitle">Ajouter un animal</h3>
+      <form id="raceForm">
+        <input type="hidden" id="raceId" />
+        <select id="raceType" required>
+          <option value="">Sélectionner le type</option>
+          <option value="chiens">Chien</option>
+          <option value="chats">Chat</option>
+        </select>
+        <input type="text" id="raceName" placeholder="Nom de la race" required />
+        <label>Image (upload)</label>
+        <input type="file" id="raceImage" accept="image/*" required />
+        <img id="raceImagePreview" class="preview" style="display:none;" />
+        <textarea id="raceDesc" placeholder="Description" required></textarea>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Product -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3 id="productModalTitle">Ajouter un produit</h3>
+      <form id="productForm">
+        <input type="hidden" id="productId" />
+        <input type="text" id="productName" placeholder="Nom du produit" required />
+        <input type="number" id="productPrice" placeholder="Prix (en DA)" step="0.01" required />
+        <label>Image (upload)</label>
+        <input type="file" id="productImage" accept="image/*" required />
+        <img id="productImagePreview" class="preview" style="display:none;" />
+        <textarea id="productDesc" placeholder="Description" required></textarea>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Breeding -->
+  <div id="breedingModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3 id="breedingModalTitle">Ajouter un chien pour accouplement</h3>
+      <form id="breedingForm">
+        <input type="hidden" id="breedingId" />
+        <input type="text" id="breedingName" placeholder="Nom du chien" required />
+        <label>Image (upload)</label>
+        <input type="file" id="breedingImage" accept="image/*" required />
+        <img id="breedingImagePreview" class="preview" style="display:none;" />
+        <textarea id="breedingDesc" placeholder="Description" required></textarea>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
